@@ -10,10 +10,6 @@ export async function saveProfile(
   _previousState: ProfileActionState,
   formData: FormData,
 ): Promise<ProfileActionState> {
-  if (process.env.NODE_ENV !== "development") {
-    return { error: "การแก้ไขโปรไฟล์ด้วย Development Authentication ใช้ได้เฉพาะ Development" };
-  }
-
   const validated = profileSchema.safeParse({
     mainRole: formData.get("mainRole"),
     secondaryRole: formData.get("secondaryRole"),

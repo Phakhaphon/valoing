@@ -49,10 +49,6 @@ const rolesSchema = z
   );
 
 async function getAuthenticatedClient() {
-  if (process.env.NODE_ENV !== "development") {
-    return { error: "Party Management สำหรับ Development ใช้ได้เฉพาะโหมด Development" } as const;
-  }
-
   const client = await createClient();
   const { data: { user }, error } = await client.auth.getUser();
   if (error || !user) return { error: "กรุณาเข้าสู่ระบบก่อนจัดการ Party" } as const;

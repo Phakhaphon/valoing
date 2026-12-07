@@ -69,10 +69,6 @@ export async function findTeam(
   void _previousState;
   void _formData;
 
-  if (process.env.NODE_ENV !== "development") {
-    return { error: "ระบบจับคู่สำหรับทดสอบยังไม่เปิดใช้งาน" };
-  }
-
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) return { error: "กรุณาเข้าสู่ระบบก่อนเริ่มจับคู่" };
@@ -165,9 +161,6 @@ export async function cancelFindTeam(
   _formData: FormData,
 ): Promise<void> {
   void _formData;
-  if (process.env.NODE_ENV !== "development") {
-    throw new Error("ระบบจับคู่สำหรับทดสอบยังไม่เปิดใช้งาน");
-  }
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) throw new Error("กรุณาเข้าสู่ระบบก่อนยกเลิกคิว");

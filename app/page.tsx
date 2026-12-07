@@ -24,13 +24,6 @@ export default function HomePage() {
       </StatusScreen>
     );
   }
-  if (process.env.NODE_ENV !== "development") {
-    return (
-      <StatusScreen eyebrow="ใช้ได้เฉพาะตอนพัฒนา" title="Party Center สำหรับทดสอบ">
-        <p>Development Authentication ถูกปิดในโหมดใช้งานจริง</p>
-      </StatusScreen>
-    );
-  }
   return (
     <Suspense fallback={<main className="grid min-h-screen place-items-center px-4" role="status">กำลังโหลด Party Center...</main>}>
       <PartyContent />

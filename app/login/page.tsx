@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AuthForm } from "@/components/auth-form";
 import { SiteHeader } from "@/components/site-header";
 import { Alert } from "@/components/ui/alert";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
 
 export const metadata: Metadata = {
   title: "เข้าสู่ระบบ",
@@ -11,8 +12,6 @@ export const metadata: Metadata = {
 type LoginSearchParams = Promise<{ confirmation?: string | string[] }>;
 
 function LoginPageContent({ confirmationExpired = false }: { confirmationExpired?: boolean }) {
-  const isDevelopment = process.env.NODE_ENV === "development";
-
   return (
     <>
       <SiteHeader showNavigation={false} />
@@ -51,7 +50,7 @@ function LoginPageContent({ confirmationExpired = false }: { confirmationExpired
               </p>
               <h1 className="mt-4 text-3xl font-black tracking-tight">เข้าสู่ FindFive</h1>
               <p className="mt-2 text-sm leading-6 text-muted">
-                บัญชีทดสอบสำหรับพัฒนาเท่านั้น · ยังไม่รองรับ Riot Sign On
+                สมัครและเข้าสู่ระบบด้วยอีเมล · ยังไม่รองรับ Riot Sign On
               </p>
             </div>
 
@@ -61,14 +60,14 @@ function LoginPageContent({ confirmationExpired = false }: { confirmationExpired
               </div>
             ) : null}
 
-            {isDevelopment ? (
+            {hasSupabaseEnv() ? (
               <AuthForm showResend={confirmationExpired} />
             ) : (
-              <Alert tone="warning">การเข้าสู่ระบบสำหรับทดสอบถูกปิดในโหมดใช้งานจริง</Alert>
+              <Alert tone="warning">ยังไม่ได้ตั้งค่า Supabase กรุณาตั้งค่า Project URL และ Publishable Key</Alert>
             )}
           </section>
           <p className="mt-4 text-center text-xs leading-5 text-muted">
-            บัญชีทดสอบจัดการผ่าน Supabase Auth ของโปรเจกต์นี้
+            บัญชีผู้เล่นจัดการผ่าน Supabase Auth ของโปรเจกต์นี้
           </p>
         </div>
       </main>

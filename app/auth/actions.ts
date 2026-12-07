@@ -18,14 +18,11 @@ function getCredentials(formData: FormData) {
   });
 }
 
-function developmentOnlyError(): AuthActionState | null {
-  if (process.env.NODE_ENV !== "development") {
-    return { error: "Development Authentication เปิดใช้ได้เฉพาะโหมด Development" };
-  }
+function supabaseConfigurationError(): AuthActionState | null {
   if (!hasSupabaseEnv()) {
     return {
       error:
-        "ยังไม่ได้ตั้งค่า Supabase กรุณาคัดลอก .env.example เป็น .env.local แล้วใส่ Project URL และ Publishable Key",
+        "ยังไม่ได้ตั้งค่า Supabase กรุณาตั้งค่า Project URL และ Publishable Key ใน Environment Variables",
     };
   }
   return null;
@@ -35,7 +32,7 @@ export async function signIn(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  const unavailable = developmentOnlyError();
+  const unavailable = supabaseConfigurationError();
   if (unavailable) return unavailable;
 
   const credentials = getCredentials(formData);
@@ -62,7 +59,7 @@ export async function signUp(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  const unavailable = developmentOnlyError();
+  const unavailable = supabaseConfigurationError();
   if (unavailable) return unavailable;
 
   const credentials = getCredentials(formData);
@@ -91,7 +88,7 @@ export async function resendConfirmation(
   _previousState: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
-  const unavailable = developmentOnlyError();
+  const unavailable = supabaseConfigurationError();
   if (unavailable) return unavailable;
 
   const email = z.email().max(254).safeParse(formData.get("email"));
@@ -124,10 +121,6 @@ export async function resendConfirmation(
 }
 
 export async function signOut() {
-  if (process.env.NODE_ENV !== "development") {
-    throw new Error("Development Authentication เปิดใช้ได้เฉพาะโหมด Development");
-  }
-
   const supabase = await createClient();
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error(`ออกจากระบบไม่สำเร็จ: ${error.message}`);

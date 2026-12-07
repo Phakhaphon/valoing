@@ -64,7 +64,7 @@ begin
 end;
 $$;
 
-create function public.save_player_matching_profile(
+create or replace function public.save_player_matching_profile(
   p_display_name text,
   p_region text,
   p_main_role text,
@@ -110,7 +110,7 @@ revoke all on function public.save_player_matching_profile(text, text, text, tex
 grant execute on function public.save_player_matching_profile(text, text, text, text, text, text, numeric)
   to authenticated;
 
-create function public.has_complete_matching_profile(p_user_id uuid)
+create or replace function public.has_complete_matching_profile(p_user_id uuid)
 returns boolean
 language sql
 stable

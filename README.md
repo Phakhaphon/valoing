@@ -27,9 +27,21 @@ Player profiles, Party management, and Smart Matching for VALORANT teams. Riot S
    npm run dev
    ```
 
-6. Open [http://localhost:3000](http://localhost:3000), create a development test account, and sign in. Sign-in opens Party Center; development authentication is intentionally unavailable when `NODE_ENV` is not `development`.
+6. Open [http://localhost:3000](http://localhost:3000), create an account through Supabase Auth, and sign in. Sign-in opens Party Center.
 
 The database migration enables RLS on every application table. Matching profiles use only Rank, KDA, and playable roles. These values are self-reported and are not fetched from or verified by Riot. Riot account records remain unconnected until an approved Riot Sign On integration is implemented.
+
+## Production Deployment
+
+The app uses Supabase Auth in both development and production. Do not set `NODE_ENV` manually; Next.js sets it for the selected command. A production build needs the Supabase public URL and publishable key at build time.
+
+1. Create a separate Supabase project for staging and apply every migration in timestamp order. Test signup, email confirmation, profile saving, Party invites, and matching there before updating the production database. Migrations are not automatically applied by the Next.js build.
+2. In Supabase Auth, enable Email sign-in, set the production Site URL and allowed redirect URLs for your domain, and configure a verified SMTP sender such as Resend. Keep email confirmation enabled for public signup.
+3. Import the GitHub repository into Vercel (or another Node.js host supporting Next.js Server Actions, Proxy, and streaming). Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for the production environment before building.
+4. Set `PARTY_INVITE_ENCRYPTION_KEY` as a server-only variable if you enable the encrypted Game Party Code feature. Use the same 32-byte Base64 key across deployments and back it up securely. Do not add a service-role key to the app; the app uses the publishable key with authenticated users and RLS.
+5. Apply all pending migrations to the production Supabase project in timestamp order, then deploy and verify signup, confirmation, sign-in/out, profile save, Party create/join/invitations, FIND TEAM, and Match access using separate test accounts.
+
+Start with a small beta. Rank and KDA are self-reported, Riot Sign On is not implemented, report evidence upload is unavailable, and automated data-retention cleanup is not configured.
 
 ## Party Management
 
