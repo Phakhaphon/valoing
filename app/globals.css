@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --focus: #ffd5d9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #090b10;
+  --color-surface: #11151d;
+  --color-surface-raised: #181e28;
+  --color-foreground: #f4f6fb;
+  --color-muted: #aeb7c5;
+  --color-line: #2a313d;
+  --color-accent: #ff4655;
+  --color-accent-strong: #e83246;
+  --color-accent-strong-hover: #ff5968;
+  --color-accent-soft: #32171d;
+  --color-danger: #ffb4ba;
+  --color-danger-soft: #3a1720;
+  --color-success: #b7ebc8;
+  --color-success-soft: #13281e;
+  --color-warning: #f3d7a1;
+  --color-warning-soft: #2c2418;
+  --font-sans: var(--font-geist-sans), "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse at 12% -10%, rgb(255 70 85 / 12%), transparent 36rem),
+    radial-gradient(ellipse at 92% 18%, rgb(60 94 145 / 10%), transparent 34rem),
+    linear-gradient(rgb(255 255 255 / 2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2%) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  background-attachment: fixed;
+  color: var(--color-foreground);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+:where(section.rounded-xl, article.rounded-xl, aside.rounded-xl) {
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 4%),
+    0 24px 70px -48px rgb(0 0 0 / 90%);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(255 70 85 / 35%);
+  color: #fff;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  transform: translateY(-150%);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.anchor-modal {
+  display: none;
+}
+
+.anchor-modal:target {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 70%);
+}
+
+.anchor-modal-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.anchor-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(42rem, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1rem;
+  background: var(--color-surface, #11151d);
+  color: var(--color-foreground, #f4f6fb);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
 }
